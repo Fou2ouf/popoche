@@ -1,0 +1,16 @@
+{
+  "name": "Popote : menus, courses et budget",
+  "short_name": "Popote",
+  "description": "Tes repas de la semaine, ta liste de courses chiffrée et tes réserves, aux prix de tes magasins belges.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F3EE",
+  "theme_color": "#1E8A5F",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
