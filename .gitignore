@@ -6,3 +6,4 @@ mot_de_passe*
 android/.gradle/
 android/build/
 android/app/build/
+android/local.properties
