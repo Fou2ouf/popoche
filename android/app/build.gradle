@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+android {
+    namespace "be.popote.app"
+    compileSdk 35
+    defaultConfig {
+        applicationId "be.popote.app"
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+    // la clé de signature n'est jamais dans le dépôt : GitHub la reconstitue à partir de ses « secrets »
+    signingConfigs {
+        release {
+            storeFile file('../popote.p12')
+            storeType 'pkcs12'
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias 'popote'
+            keyPassword System.getenv('KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

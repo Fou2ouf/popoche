@@ -1,0 +1,8 @@
+# jamais de clé de signature dans le dépôt
+*.p12
+*.jks
+*.keystore
+mot_de_passe*
+android/.gradle/
+android/build/
+android/app/build/
