@@ -1,0 +1,57 @@
+# Construit l'APK Android de Popote (TWA), le signe avec la clé gardée dans les secrets du dépôt,
+# puis le publie sur la page « Releases » : https://github.com/Fou2ouf/popote/releases/latest
+name: APK Android
+on:
+  workflow_dispatch:
+  push:
+    paths: ['android/**', '.github/workflows/apk.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: La clé de signature est-elle là ?
+        id: cle
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::notice::Clé de signature absente : lance ajouter_secrets.ps1 sur ton PC, puis relance cette compilation."; fi
+      - uses: actions/checkout@v4
+        if: steps.cle.outputs.ok == 'true'
+      - uses: actions/setup-java@v4
+        if: steps.cle.outputs.ok == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.cle.outputs.ok == 'true'
+        with:
+          gradle-version: '8.10.2'
+      - name: Clé de signature (depuis les secrets)
+        if: steps.cle.outputs.ok == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > android/popote.p12
+      - name: Construire l'APK signé
+        if: steps.cle.outputs.ok == 'true'
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
+      - name: Empreinte du certificat (pour assetlinks.json)
+        if: steps.cle.outputs.ok == 'true'
+        run: keytool -printcert -jarfile android/app/build/outputs/apk/release/app-release.apk | grep SHA256
+      - name: Publier l'APK
+        if: steps.cle.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Popote.apk
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk Popote.apk --title "Popote pour Android" --notes "Dernière version de l'appli. Télécharge Popote.apk sur ton téléphone et ouvre-le pour l'installer."
+      - uses: actions/upload-artifact@v4
+        if: steps.cle.outputs.ok == 'true'
+        with:
+          name: Popote-apk
+          path: Popote.apk
