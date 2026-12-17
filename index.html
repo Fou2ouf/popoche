@@ -192,7 +192,7 @@
         if (PARTAGE) {
           PARTAGE = false;
           lire('partage').then(function (p) {
-            if (p && p.quand > Date.now() - 10 * 60000) repondre({ type: 'popote-partage', fichier: p.fichier, nom: p.nom, texte: p.texte });
+            if (p && p.quand > Date.now() - 10 * 60000) repondre({ type: 'popote-partage', fichiers: p.fichiers || (p.fichier ? [p.fichier] : []), fichier: p.fichier, nom: p.nom, texte: p.texte });
             return ecrire('partage', null);
           }).catch(function () {});
         }

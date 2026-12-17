@@ -34,10 +34,12 @@
                 android:resource="@string/share_target" />
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/pdf" />
                 <data android:mimeType="image/*" />
                 <data android:mimeType="text/plain" />
+                <data android:mimeType="application/octet-stream" />
             </intent-filter>
             <!-- les liens de Popote (QR code de famille) s'ouvrent dans l'appli -->
             <intent-filter android:autoVerify="true">

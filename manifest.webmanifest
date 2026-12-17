@@ -37,7 +37,8 @@
           "accept": [
             "application/pdf",
             ".pdf",
-            "image/*"
+            "image/*",
+            "application/octet-stream"
           ]
         }
       ]
