@@ -33,7 +33,7 @@
 <iframe id="app"
   src="https://script.google.com/macros/s/AKfycbxs0bJEQ4PJ9DM1Ss451XkXcDXs9_2xWefnweq4DRVboZHgzhYHGBHR87U_vhzxHXCO/exec"
   title="Popote"
-  allow="clipboard-read; clipboard-write; fullscreen"
+  allow="clipboard-read; clipboard-write; fullscreen; web-share"
   allowfullscreen></iframe>
 <script>
   (function () {
@@ -55,7 +55,21 @@
     var ORIGINE_APP = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
     var params = new URLSearchParams(location.search);
     var OUVRIR = params.get('ouvrir');
-    if (OUVRIR) history.replaceState(null, '', location.pathname);
+    // QR code de famille : « #famille=… » (après le #, le lien n'est jamais envoyé au serveur du site)
+    var FAMILLE = (location.hash.match(/famille=([el]\.[A-Za-z0-9_.-]+)/) || [])[1] || null;
+    if (OUVRIR || FAMILLE) history.replaceState(null, '', location.pathname);
+    var autonome = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || document.referrer.indexOf('android-app://') === 0;
+    if (FAMILLE && /Android/i.test(navigator.userAgent) && !autonome) setTimeout(bandeauAppli, 1500);
+    function bandeauAppli() {
+      var d = document.createElement('div');
+      d.setAttribute('style', 'position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:6;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.2);font:600 14px system-ui,sans-serif;color:#1D2621');
+      d.innerHTML = '<span style="flex:1">📲 Popote existe aussi en appli Android</span>' +
+        '<a href="https://github.com/Fou2ouf/popote/releases/download/apk/Popote.apk" style="background:#1E8A5F;color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:800">Télécharger</a>' +
+        '<button aria-label="Fermer" style="border:0;background:none;font-size:18px;padding:4px 6px">✕</button>';
+      d.querySelector('button').onclick = function () { d.remove(); };
+      document.body.appendChild(d);
+      setTimeout(function () { if (d.parentNode) d.remove(); }, 20000);
+    }
     function possible() { return 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window; }
     function repondre(m) { if (APP) try { APP.w.postMessage(m, APP.o); } catch (e) {} }
     // petite base locale partagée avec sw.js
@@ -142,8 +156,9 @@
       if (!m || typeof m !== 'object' || !ORIGINE_APP.test(ev.origin)) return;
       if (m.type === 'popote-bonjour') {
         APP = { w: ev.source, o: ev.origin };
-        repondre({ type: 'popote-cadre', version: 2, notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR });
+        repondre({ type: 'popote-cadre', version: 2, notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE });
         OUVRIR = null;
+        FAMILLE = null;
       } else if (m.type === 'popote-rappels') rappels(m);
       else if (m.type === 'popote-test') test(m);
     });
