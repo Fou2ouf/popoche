@@ -18,7 +18,7 @@
   (function () {
     var APPLI = 'https://script.google.com/macros/s/AKfycbxs0bJEQ4PJ9DM1Ss451XkXcDXs9_2xWefnweq4DRVboZHgzhYHGBHR87U_vhzxHXCO/exec';
     window.POPOTE_DIRECT = function () {
-      var f = (location.hash.match(/famille=([el]\.[A-Za-z0-9_.-]+)/) || [])[1];
+      var f = (location.hash.match(/famille=([elm]\.[A-Za-z0-9_.-]+)/) || [])[1];
       var o = new URLSearchParams(location.search).get('ouvrir');
       location.replace(APPLI + (f ? '#famille=' + f : o ? '#ouvrir=' + encodeURIComponent(o) : ''));
     };
@@ -81,7 +81,7 @@
     var params = new URLSearchParams(location.search);
     var OUVRIR = params.get('ouvrir');
     // QR code de famille : « #famille=… » (après le #, le lien n'est jamais envoyé au serveur du site)
-    var FAMILLE = (location.hash.match(/famille=([el]\.[A-Za-z0-9_.-]+)/) || [])[1] || null;
+    var FAMILLE = (location.hash.match(/famille=([elm]\.[A-Za-z0-9_.-]+)/) || [])[1] || null;
     var PARTAGE = params.get('partage') === '1';
     if (OUVRIR || FAMILLE || PARTAGE) history.replaceState(null, '', location.pathname);
     var autonome = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || document.referrer.indexOf('android-app://') === 0;
