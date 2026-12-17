@@ -1,5 +1,60 @@
-// Service minimal : permet d'installer Popote comme une application depuis le navigateur.
+// Service de Popote : rend l'appli installable et montre les rappels à l'heure, même appli fermée.
 // Les pages et les photos viennent toujours d'internet (rien de personnel n'est mis en cache ici).
+// Le serveur n'envoie qu'un « réveil » vide : le texte des rappels est gardé ici, sur l'appareil.
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', function () { /* réseau normal */ });
+
+function base() {
+  return new Promise(function (ok, ko) {
+    var r = indexedDB.open('popote-rappels', 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+    r.onsuccess = function () { ok(r.result); };
+    r.onerror = function () { ko(r.error); };
+  });
+}
+function lire(k) { return base().then(function (db) { return new Promise(function (ok) { var q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = function () { ok(q.result); }; q.onerror = function () { ok(null); }; }); }); }
+function ecrire(k, v) { return base().then(function (db) { return new Promise(function (ok) { var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; }); }); }
+
+function montrerRappels() {
+  return Promise.all([lire('rappels'), lire('ouvertLe'), lire('montres')]).then(function (r) {
+    var liste = r[0] || [], ouvert = r[1] || 0, montres = r[2] || {};
+    var maintenant = Date.now();
+    var dus = liste.filter(function (x) {
+      if (montres[x.id] || x.quand > maintenant + 90000 || x.quand < maintenant - 30 * 60000) return false;
+      // « c'est l'heure de commencer » : seulement si l'appli n'a pas été ouverte depuis le rappel de 15 min avant
+      return !(x.lie && ouvert > x.lie);
+    });
+    Object.keys(montres).forEach(function (k) { if (montres[k] < maintenant - 3 * 86400000) delete montres[k]; });
+    if (!dus.length) {
+      // le navigateur exige d'afficher quelque chose : une note discrète, une seule fois
+      return self.registration.getNotifications().then(function (n) {
+        if (n.length) return null;
+        return self.registration.showNotification('Popote', { body: 'Ton menu du jour t’attend 🍲', tag: 'popote', silent: true, icon: 'icone-192.png' });
+      });
+    }
+    dus.forEach(function (x) { montres[x.id] = maintenant; });
+    return ecrire('montres', montres).then(function () {
+      return Promise.all(dus.map(function (x) {
+        return self.registration.showNotification(x.titre, { body: x.texte, tag: x.id, renotify: true, icon: 'icone-192.png', data: { ouvrir: x.ouvrir || '' } });
+      }));
+    });
+  });
+}
+self.addEventListener('push', function (e) { e.waitUntil(montrerRappels()); });
+
+// toucher un rappel ouvre Popote sur la bonne recette
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var ouvrir = (e.notification.data && e.notification.data.ouvrir) || '';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (liste) {
+    for (var i = 0; i < liste.length; i++) {
+      var c = liste[i];
+      if (c.url.indexOf('/popote/') >= 0 && 'focus' in c) {
+        c.postMessage({ type: 'popote-ouvrir', ouvrir: ouvrir });
+        return c.focus();
+      }
+    }
+    return self.clients.openWindow('./' + (ouvrir ? '?ouvrir=' + encodeURIComponent(ouvrir) : ''));
+  }));
+});

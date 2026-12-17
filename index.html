@@ -42,8 +42,115 @@
     // Apps Script charge l'appli dans un 2e cadre : on garde le logo un court instant après le chargement.
     document.getElementById('app').addEventListener('load', function () { setTimeout(cacher, 900); });
     setTimeout(cacher, 12000);
-    // installable comme une application (Chrome : « Installer l'application »)
+    // installable comme une application (Chrome : « Installer l'application ») + rappels
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  })();
+
+  // -------------------------------------------------------------------------
+  // Rappels : l'appli (dans le cadre Apps Script) envoie sa liste de rappels ici ;
+  // cette page les garde pour le service (sw.js) qui les montre à l'heure, même appli fermée.
+  // -------------------------------------------------------------------------
+  (function () {
+    var APP = null;
+    var ORIGINE_APP = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+    var params = new URLSearchParams(location.search);
+    var OUVRIR = params.get('ouvrir');
+    if (OUVRIR) history.replaceState(null, '', location.pathname);
+    function possible() { return 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window; }
+    function repondre(m) { if (APP) try { APP.w.postMessage(m, APP.o); } catch (e) {} }
+    // petite base locale partagée avec sw.js
+    function base() {
+      return new Promise(function (ok, ko) {
+        var r = indexedDB.open('popote-rappels', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+        r.onsuccess = function () { ok(r.result); };
+        r.onerror = function () { ko(r.error); };
+      });
+    }
+    function lire(k) { return base().then(function (db) { return new Promise(function (ok) { var q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = function () { ok(q.result); }; q.onerror = function () { ok(null); }; }); }); }
+    function ecrire(k, v) { return base().then(function (db) { return new Promise(function (ok) { var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; }); }); }
+    function noterOuverture() { ecrire('ouvertLe', Date.now()).catch(function () {}); }
+    noterOuverture();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') { noterOuverture(); repondre({ type: 'popote-visible' }); }
+    });
+    // garde un moment les rappels qui viennent de sonner (le réveil du serveur peut arriver une minute après)
+    function fusion(ancienne, nouvelle) {
+      var maintenant = Date.now();
+      var ids = {};
+      (nouvelle || []).forEach(function (x) { ids[x.id] = true; });
+      var gardes = (ancienne || []).filter(function (x) {
+        return !ids[x.id] && x.quand >= maintenant - 30 * 60000 && (x.quand <= maintenant + 2 * 60000 || String(x.id).indexOf('test|') === 0);
+      });
+      return gardes.concat(nouvelle || []).slice(0, 120);
+    }
+    function octets(b64) {
+      var s = atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4));
+      var u = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+      return u;
+    }
+    function b64(buf) {
+      var u = new Uint8Array(buf), s = '';
+      for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function abonner(cle) {
+      return navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (sub) {
+          var k = sub && sub.options && sub.options.applicationServerKey;
+          if (sub && cle && k && b64(k) !== cle) return sub.unsubscribe().then(function () { return null; });
+          return sub;
+        }).then(function (sub) {
+          return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(cle) });
+        });
+      });
+    }
+    // si le téléphone n'a pas montré la demande, un bouton ici la redemande (il faut un toucher sur cette page)
+    function boutonAutoriser(suite) {
+      if (document.getElementById('autoriser')) return;
+      var b = document.createElement('button');
+      b.id = 'autoriser';
+      b.textContent = '🔔 Autoriser les notifications de Popote';
+      b.setAttribute('style', 'position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;padding:14px;border:0;border-radius:16px;background:#2E8F5C;color:#fff;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)');
+      b.onclick = function () { b.remove(); Notification.requestPermission().then(suite); };
+      document.body.appendChild(b);
+      setTimeout(function () { if (b.parentNode) { b.remove(); suite(Notification.permission); } }, 30000);
+    }
+    function rappels(m) {
+      lire('rappels').then(function (anc) { return ecrire('rappels', fusion(anc, m.liste)); }).catch(function () {}).then(function () {
+        if (!possible()) { repondre({ type: 'popote-abonnement', ok: false, permission: 'denied' }); return; }
+        function suite(perm) {
+          if (perm !== 'granted') { repondre({ type: 'popote-abonnement', ok: false, permission: perm }); return; }
+          abonner(m.cle).then(function (sub) {
+            repondre({ type: 'popote-abonnement', ok: true, permission: perm, endpoint: sub.endpoint });
+          }).catch(function (e) { repondre({ type: 'popote-abonnement', ok: false, permission: perm, erreur: String(e) }); });
+        }
+        if (Notification.permission === 'default' && m.demander) {
+          Notification.requestPermission().then(function (p) { if (p === 'default') boutonAutoriser(suite); else suite(p); }).catch(function () { boutonAutoriser(suite); });
+        } else suite(Notification.permission);
+      });
+    }
+    function test(m) {
+      if (!possible() || Notification.permission !== 'granted') return;
+      navigator.serviceWorker.ready.then(function (reg) {
+        reg.showNotification(m.titre || 'Popote', { body: m.texte || '', icon: 'icone-192.png', tag: 'popote-test' });
+      });
+    }
+    window.addEventListener('message', function (ev) {
+      var m = ev.data;
+      if (!m || typeof m !== 'object' || !ORIGINE_APP.test(ev.origin)) return;
+      if (m.type === 'popote-bonjour') {
+        APP = { w: ev.source, o: ev.origin };
+        repondre({ type: 'popote-cadre', version: 2, notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR });
+        OUVRIR = null;
+      } else if (m.type === 'popote-rappels') rappels(m);
+      else if (m.type === 'popote-test') test(m);
+    });
+    // un rappel touché alors que Popote est déjà ouverte
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
+      if (ev.data && ev.data.type === 'popote-ouvrir') repondre({ type: 'popote-ouvrir', ouvrir: ev.data.ouvrir });
+    });
   })();
 </script>
 </body>
