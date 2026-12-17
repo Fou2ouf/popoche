@@ -1094,5 +1094,37 @@
   "page": "https://www.flickr.com/photos/193353181@N06/53380355280",
   "titre": "Smoked Chicken Wrap 熏雞捲 from 德ㄧ麵包 Bakery in New Taipei City",
   "source": "flickr"
+ },
+ "carbonnades": {
+  "auteur": "Jiel Beaumadier",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jielbeaumadier_carbonade_flamande_2010.jpg",
+  "titre": "Jielbeaumadier carbonade flamande 2010",
+  "source": "wikimedia"
+ },
+ "saumon_croute": {
+  "auteur": "Peter O'Connor aka anemoneprojectors",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Scottish_salmon_en_cro%C3%BBte_with_wilted_spinach,_baby_potatoes_and_a_mushroom_%26_white_wine_sauce_(GOC_Kings_Langley_Xmas_2012_082)_(8290129705).jpg",
+  "titre": "Scottish salmon en croûte with wilted spinach, baby potatoes and a mushroom & wh",
+  "source": "wikimedia"
+ },
+ "vol_au_vent": {
+  "auteur": "Richard N Horne",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seafood_Vol-au-vent.jpg",
+  "titre": "Seafood Vol-au-vent",
+  "source": "wikimedia"
+ },
+ "waterzooi": {
+  "auteur": "ayustety from Tokyo, Japan",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:(waterzooi)_(79743868).jpg",
+  "titre": "(waterzooi) (79743868)",
+  "source": "wikimedia"
  }
 }
