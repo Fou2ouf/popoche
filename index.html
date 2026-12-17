@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Popote">
 <title>Popote</title>
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icone-180.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
   // Secours : si l'appli Google ne s'ouvre pas dans le cadre de cette page (navigateur trop strict), on l'ouvre
   // directement, avec le lien de famille ou le rappel touché. Pas d'ouverture directe d'office : sur iPhone, les
@@ -59,14 +60,16 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
     // l'appli ne répond pas dans le cadre (navigateur trop strict) : on propose de l'ouvrir directement
     window.POPOTE_VU = false;
-    setTimeout(function () {
-      if (window.POPOTE_VU || window.POPOTE_REDIRIGE) return;
+    window.POPOTE_BOUTON = function () {
+      if (document.getElementById('ouvrir-direct')) return;
       var b = document.createElement('button');
+      b.id = 'ouvrir-direct';
       b.textContent = 'Popote ne s\'ouvre pas ? Toucher ici pour l\'ouvrir directement';
       b.setAttribute('style', 'position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:7;padding:14px;border:0;border-radius:16px;background:#1E8A5F;color:#fff;font:700 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)');
       b.onclick = function () { window.POPOTE_DIRECT(); };
       document.body.appendChild(b);
-    }, 15000);
+    };
+    setTimeout(function () { if (!window.POPOTE_VU) window.POPOTE_BOUTON(); }, 15000);
     // toujours rien après 40 s : l'appli ne peut pas s'ouvrir ici, on l'ouvre directement
     setTimeout(function () { if (!window.POPOTE_VU) window.POPOTE_DIRECT(); }, 40000);
   })();
@@ -84,7 +87,22 @@
     var FAMILLE = (location.hash.match(/famille=([elm]\.[A-Za-z0-9_.-]+)/) || [])[1] || null;
     var PARTAGE = params.get('partage') === '1';
     if (OUVRIR || FAMILLE || PARTAGE) history.replaceState(null, '', location.pathname);
-    var autonome = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || document.referrer.indexOf('android-app://') === 0;
+    var autonome = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || document.referrer.indexOf('android-app://') === 0;
+    var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    // iPhone et iPad : pas d'APK, mais Popote s'installe comme une appli depuis Safari (icône, plein écran, rappels)
+    if (IOS && !autonome) setTimeout(bandeauIphone, 6000);
+    function bandeauIphone() {
+      try { if (Number(localStorage.getItem('popote-iphone-vu') || 0) > Date.now() - 14 * 86400000) return; } catch (e) {}
+      var d = document.createElement('div');
+      d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;padding:14px 14px 12px;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);font:500 15px system-ui,sans-serif;color:#1D2621');
+      d.innerHTML = '<div style="display:flex;gap:12px;align-items:center"><img src="icone-180.png" alt="" style="width:46px;height:46px;border-radius:11px">' +
+        '<div style="flex:1"><b>Installe Popote sur ton iPhone</b><div style="font-size:13px;color:#5b6660;margin-top:2px">Touche <b>Partager</b> ' +
+        '<svg width="15" height="18" viewBox="0 0 15 18" style="vertical-align:-3px"><path d="M7.5 1v10M3.5 5l4-4 4 4M1.5 8v8.5h12V8" fill="none" stroke="#1E8A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        ' en bas, puis <b>« Sur l\'écran d\'accueil »</b>. Popote aura son icône, s\'ouvrira en plein écran et pourra t\'envoyer les rappels.</div></div></div>' +
+        '<button style="display:block;margin:10px 0 0 auto;border:0;background:#E3F3EA;color:#1E8A5F;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:10px">J\'ai compris</button>';
+      d.querySelector('button').onclick = function () { d.remove(); try { localStorage.setItem('popote-iphone-vu', String(Date.now())); } catch (e) {} };
+      document.body.appendChild(d);
+    }
     if (FAMILLE && /Android/i.test(navigator.userAgent) && !autonome) setTimeout(bandeauAppli, 1500);
     function bandeauAppli() {
       var d = document.createElement('div');
@@ -166,7 +184,8 @@
             repondre({ type: 'popote-abonnement', ok: true, permission: perm, endpoint: sub.endpoint });
           }).catch(function (e) { repondre({ type: 'popote-abonnement', ok: false, permission: perm, erreur: String(e) }); });
         }
-        if (Notification.permission === 'default' && m.demander) {
+        if (Notification.permission === 'default' && m.demander && IOS) boutonAutoriser(suite);
+        else if (Notification.permission === 'default' && m.demander) {
           Notification.requestPermission().then(function (p) { if (p === 'default') boutonAutoriser(suite); else suite(p); }).catch(function () { boutonAutoriser(suite); });
         } else suite(Notification.permission);
       });
@@ -180,11 +199,12 @@
     window.addEventListener('message', function (ev) {
       var m = ev.data;
       if (!m || typeof m !== 'object' || !ORIGINE_APP.test(ev.origin)) return;
-      if (m.type === 'popote-echec') { window.POPOTE_DIRECT(); return; }
+      // le serveur n'a pas répondu : on propose (sans forcer) d'ouvrir Popote directement
+      if (m.type === 'popote-echec') { if (window.POPOTE_BOUTON) window.POPOTE_BOUTON(); return; }
       if (m.type === 'popote-bonjour') {
         window.POPOTE_VU = true;
         APP = { w: ev.source, o: ev.origin };
-        repondre({ type: 'popote-cadre', version: 2, notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE });
+        repondre({ type: 'popote-cadre', version: 2, notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE, ios: IOS, autonome: autonome });
         OUVRIR = null;
         FAMILLE = null;
         // un ticket partagé depuis l'appli d'un magasin : on le donne à Popote, puis on l'efface d'ici
