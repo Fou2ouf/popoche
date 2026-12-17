@@ -12,19 +12,16 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <script>
-  // iPhone, iPad et Safari bloquent les cookies d'un site affiché dans un autre : l'appli Google ne peut pas
-  // fonctionner dans le cadre de cette page. On l'ouvre donc directement (avec le lien de famille ou le rappel touché).
+  // Secours : si l'appli Google ne s'ouvre pas dans le cadre de cette page (navigateur trop strict), on l'ouvre
+  // directement, avec le lien de famille ou le rappel touché. Pas d'ouverture directe d'office : sur iPhone, les
+  // données de Popote sont rangées par site, et la personne ne les retrouverait plus.
   (function () {
     var APPLI = 'https://script.google.com/macros/s/AKfycbxs0bJEQ4PJ9DM1Ss451XkXcDXs9_2xWefnweq4DRVboZHgzhYHGBHR87U_vhzxHXCO/exec';
-    var ua = navigator.userAgent;
-    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    var safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/.test(ua);
     window.POPOTE_DIRECT = function () {
       var f = (location.hash.match(/famille=([el]\.[A-Za-z0-9_.-]+)/) || [])[1];
       var o = new URLSearchParams(location.search).get('ouvrir');
       location.replace(APPLI + (f ? '#famille=' + f : o ? '#ouvrir=' + encodeURIComponent(o) : ''));
     };
-    if (ios || safari) { window.POPOTE_REDIRIGE = true; window.POPOTE_DIRECT(); }
   })();
 </script>
 <link rel="preconnect" href="https://script.google.com">
@@ -69,7 +66,9 @@
       b.setAttribute('style', 'position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:7;padding:14px;border:0;border-radius:16px;background:#1E8A5F;color:#fff;font:700 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)');
       b.onclick = function () { window.POPOTE_DIRECT(); };
       document.body.appendChild(b);
-    }, 20000);
+    }, 15000);
+    // toujours rien après 40 s : l'appli ne peut pas s'ouvrir ici, on l'ouvre directement
+    setTimeout(function () { if (!window.POPOTE_VU) window.POPOTE_DIRECT(); }, 40000);
   })();
 
   // -------------------------------------------------------------------------
