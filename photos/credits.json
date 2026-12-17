@@ -542,5 +542,557 @@
   "page": "https://www.flickr.com/photos/54549113@N00/52282872848",
   "titre": "Yogurt with Honey and Apple - Drew's first course for breakfast - Whatley Manor",
   "source": "flickr"
+ },
+ "agneau_epices": {
+  "auteur": "LilKil",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tagine_d%27agneau.jpg",
+  "titre": "Tagine d'agneau",
+  "source": "wikimedia"
+ },
+ "aubergines_parmesane": {
+  "auteur": "Flickr.com user \"Blue Lotus\"",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Melanzane_alla_Parmigiana.jpg",
+  "titre": "Melanzane alla Parmigiana",
+  "source": "wikimedia"
+ },
+ "biscuits_secs": {
+  "auteur": "Jean Weber",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:22012008-Petit_beurre_CL_J_Weber01-2.jpg",
+  "titre": "22012008-Petit beurre CL J Weber01-2",
+  "source": "wikimedia"
+ },
+ "boeuf_poivrons_creme": {
+  "auteur": "benketaro",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beef_stroganoff_with_pasta.jpg",
+  "titre": "Beef stroganoff with pasta",
+  "source": "wikimedia"
+ },
+ "bowl_patate_douce": {
+  "auteur": "Ella Olsson from Stockholm, Sweden",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sweet_potato_fries_bowl_(44260849040).jpg",
+  "titre": "Sweet potato fries bowl (44260849040)",
+  "source": "wikimedia"
+ },
+ "cereales_banane": {
+  "auteur": "David Adam Kess",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:(a_banana,_a_waffle_breakfast_cereal_with_milk).jpg",
+  "titre": "(a banana, a waffle breakfast cereal with milk)",
+  "source": "wikimedia"
+ },
+ "cereales_lait": {
+  "auteur": "Billjones94",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Cornflakes_in_milk,_photographed_in_West_Bengal,_India,_by_Yogabrata_Chakraborty,_on_November_7,_2023.jpg",
+  "titre": "Cornflakes in milk, photographed in West Bengal, India, by Yogabrata Chakraborty",
+  "source": "wikimedia"
+ },
+ "creme_vanille": {
+  "auteur": "Bryan Ochalla from Seattle, WA, USA",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vanilla_pudding_(1129124791).jpg",
+  "titre": "Vanilla pudding (1129124791)",
+  "source": "wikimedia"
+ },
+ "crepes": {
+  "auteur": "Syced",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Marion_Cr%C3%AApes_in_Harajuku_Takeshita_2.jpg",
+  "titre": "Marion Crêpes in Harajuku Takeshita 2",
+  "source": "wikimedia"
+ },
+ "cuisses_poulet_patate_douce": {
+  "auteur": "Willis Lam",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Roast_Chicken_Legs_and_Thighs_(31196736704).jpg",
+  "titre": "Roast Chicken Legs and Thighs (31196736704)",
+  "source": "wikimedia"
+ },
+ "curry_pois_chiches": {
+  "auteur": "Andy Li",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Chana_Masala_-_Mohammed_-_Spice_Of_Life_2024-05-27.jpg",
+  "titre": "Chana Masala - Mohammed - Spice Of Life 2024-05-27",
+  "source": "wikimedia"
+ },
+ "dinde_tzatziki": {
+  "auteur": "jeffreyw",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_chicken_on_onion_naan_with_tzatziki_(9437081838).jpg",
+  "titre": "Grilled chicken on onion naan with tzatziki (9437081838)",
+  "source": "wikimedia"
+ },
+ "flocons_nuit": {
+  "auteur": "Kolforn (Kolforn)\nI'd appreciate if you could mail me (Kolfo",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:-2019-02-07_Overnight_Oats,_Cromer.JPG",
+  "titre": "-2019-02-07 Overnight Oats, Cromer",
+  "source": "wikimedia"
+ },
+ "gaufre_dejeuner": {
+  "auteur": "No machine-readable author provided. Jrenier assumed (based ",
+  "licence": "Public domain",
+  "licence_url": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Gaufre_liege.jpg",
+  "titre": "Gaufre liege",
+  "source": "wikimedia"
+ },
+ "gaufre_liege": {
+  "auteur": "Fernando Losada Rodríguez",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gaufre_de_Li%C3%A8ge.001_-_Brussel.jpg",
+  "titre": "Gaufre de Liège.001 - Brussel",
+  "source": "wikimedia"
+ },
+ "gratin_chou_fleur": {
+  "auteur": "PattayaPatrol",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DZ3_0965_Comfort_food_night_in_Pattaya_cheesy_baked_mash_creamy_chicken_stew_and_crispy_fries_on_a_cozy_table.jpg",
+  "titre": "DZ3 0965 Comfort food night in Pattaya cheesy baked mash creamy chicken stew and",
+  "source": "wikimedia"
+ },
+ "gratin_courgettes_feta": {
+  "auteur": "E4024",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sandal_sefasi.jpg",
+  "titre": "Sandal sefasi",
+  "source": "wikimedia"
+ },
+ "minestrone": {
+  "auteur": "Katrin Morenz from Aachen, Deutschland",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg",
+  "titre": "Minestrone soup",
+  "source": "wikimedia"
+ },
+ "moules_frites": {
+  "auteur": "Edward",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Moules-frites_at_Chez_Leon_in_Brussels.jpg",
+  "titre": "Moules-frites at Chez Leon in Brussels",
+  "source": "wikimedia"
+ },
+ "muesli_yaourt": {
+  "auteur": "LeonardKong",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Muesli,_Fresh_Fruit,_Honey_%26_Yogurt_(9646801012).jpg",
+  "titre": "Muesli, Fresh Fruit, Honey & Yogurt (9646801012)",
+  "source": "wikimedia"
+ },
+ "oeufs_brouilles_tomate": {
+  "auteur": "Andy Li",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Scrambled_eggs_on_toast_-_Joe%27s_Cafe_2024-04-14.jpg",
+  "titre": "Scrambled eggs on toast - Joe's Cafe 2024-04-14",
+  "source": "wikimedia"
+ },
+ "oeufs_coque_mouillettes": {
+  "auteur": "Nesnad",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Soft_boiled_egg_cut_in_half_in_Japan_-_2024_July_9.jpeg",
+  "titre": "Soft boiled egg cut in half in Japan - 2024 July 9",
+  "source": "wikimedia"
+ },
+ "oeufs_plat_toast": {
+  "auteur": "Andy Li",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:NOT_avocado_on_toast_with_fried_egg_-_Black_Mocha_2025-08-12.jpg",
+  "titre": "NOT avocado on toast with fried egg - Black Mocha 2025-08-12",
+  "source": "wikimedia"
+ },
+ "omelette_jambon_fromage": {
+  "auteur": "Ceeseven",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ham_Omelette_with_Toast.jpg",
+  "titre": "Ham Omelette with Toast",
+  "source": "wikimedia"
+ },
+ "pistolets_dimanche": {
+  "auteur": "Kerstin Riemer",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Bread-rolls.jpg",
+  "titre": "Bread-rolls",
+  "source": "wikimedia"
+ },
+ "pizza_jambon": {
+  "auteur": "Phil Whitehouse from London, United Kingdom",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_capricciosa.jpg",
+  "titre": "Pizza capricciosa",
+  "source": "wikimedia"
+ },
+ "pommes_four": {
+  "auteur": "Alabama Extension",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495578482.jpg",
+  "titre": "Hot and Sweet Baked Apples - 50495578482",
+  "source": "wikimedia"
+ },
+ "porc_paprika_pdt": {
+  "auteur": "Andy Li",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Beef_Goulash_and_Roasted_Sweet_Potatoes_-_Foodilic_2025-10-13.jpg",
+  "titre": "Beef Goulash and Roasted Sweet Potatoes - Foodilic 2025-10-13",
+  "source": "wikimedia"
+ },
+ "porridge_banane": {
+  "auteur": "Shisma",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Banana_oatmeal_2.jpg",
+  "titre": "Banana oatmeal 2",
+  "source": "wikimedia"
+ },
+ "porridge_fruits_rouges": {
+  "auteur": "Ruth Hartnup from Vancouver, Canada",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oatmeal_with_berries_(26253030424).jpg",
+  "titre": "Oatmeal with berries (26253030424)",
+  "source": "wikimedia"
+ },
+ "porridge_pomme_raisins": {
+  "auteur": "Shisma",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Apple_oatmeal_3.jpg",
+  "titre": "Apple oatmeal 3",
+  "source": "wikimedia"
+ },
+ "quesadillas": {
+  "auteur": "pelican from Tokyo, Japan",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Quesadilla_plate,_New_Orleans_November_2016.jpg",
+  "titre": "Quesadilla plate, New Orleans November 2016",
+  "source": "wikimedia"
+ },
+ "raisins_secs": {
+  "auteur": "Paweł Kuźniar (Jojo_1, Jojo)",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Raisins_01.jpg",
+  "titre": "Raisins 01",
+  "source": "wikimedia"
+ },
+ "ratatouille_boulgour": {
+  "auteur": "Arnaud 25",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ratatouille_001.jpg",
+  "titre": "Ratatouille 001",
+  "source": "wikimedia"
+ },
+ "riz_au_lait": {
+  "auteur": "Silar",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:02023_1271_Rice_puddings.jpg",
+  "titre": "02023 1271 Rice puddings",
+  "source": "wikimedia"
+ },
+ "salade_fruits": {
+  "auteur": "dnm",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fruktsallad_(Fruit_salad).jpg",
+  "titre": "Fruktsallad (Fruit salad)",
+  "source": "wikimedia"
+ },
+ "salade_lentilles_oeuf": {
+  "auteur": "Joey Doll",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lentil_salad_(29308018298).jpg",
+  "titre": "Lentil salad (29308018298)",
+  "source": "wikimedia"
+ },
+ "smoothie_bowl": {
+  "auteur": "Anna Powell",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chocolate_Green_Smoothie_Bowl.jpg",
+  "titre": "Chocolate Green Smoothie Bowl",
+  "source": "wikimedia"
+ },
+ "soupe_poulet_nouilles": {
+  "auteur": "Andy Li",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_with_Noodles_Soup_-_Noodles_Soup_2023-10-24.jpg",
+  "titre": "Chicken with Noodles Soup - Noodles Soup 2023-10-24",
+  "source": "wikimedia"
+ },
+ "speculoos_10h": {
+  "auteur": "Hansmuller",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Speculade_-_Speculaas_met_chocolade_-_Speculaas_with_chocolate,_2021.jpg",
+  "titre": "Speculade - Speculaas met chocolade - Speculaas with chocolate, 2021",
+  "source": "wikimedia"
+ },
+ "tacos_poisson": {
+  "auteur": "Douglas Muth",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fish_tacos_in_Pittsburg.jpg",
+  "titre": "Fish tacos in Pittsburg",
+  "source": "wikimedia"
+ },
+ "tajine_poulet": {
+  "auteur": "Emna Mizouni",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Tajine_1.jpg",
+  "titre": "Chicken Tajine 1",
+  "source": "wikimedia"
+ },
+ "tartines_chocolat_rape": {
+  "auteur": "No machine-readable author provided. DennisM assumed (based ",
+  "licence": "Public domain",
+  "licence_url": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Hagelslag.jpg",
+  "titre": "Hagelslag",
+  "source": "wikimedia"
+ },
+ "tartines_fromage": {
+  "auteur": "Thumperward",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cheese_ploughman%27s_sandwich.jpg",
+  "titre": "Cheese ploughman's sandwich",
+  "source": "wikimedia"
+ },
+ "tartines_jambon_fromage": {
+  "auteur": "Jerem43",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BK_Ham_and_Cheese_Sandwich.JPG",
+  "titre": "BK Ham and Cheese Sandwich",
+  "source": "wikimedia"
+ },
+ "tartines_jambon_matin": {
+  "auteur": "Punker1999",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Half_eaten_ham_sandwich.jpg",
+  "titre": "Half eaten ham sandwich",
+  "source": "wikimedia"
+ },
+ "tartines_maquee_confiture": {
+  "auteur": "Evan Swigart from Chicago, USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_White_Bread_with_Strawberry_Jam.jpg",
+  "titre": "Homemade White Bread with Strawberry Jam",
+  "source": "wikimedia"
+ },
+ "tartines_miel": {
+  "auteur": "TheCulinaryGeek from Chicago, USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_White_Bread_with_Honey_(5076899884)_(2).jpg",
+  "titre": "Homemade White Bread with Honey (5076899884) (2)",
+  "source": "wikimedia"
+ },
+ "tartines_oeuf": {
+  "auteur": "Quercus acuta",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_egg_sandwich_in_a_sandwich_case.jpg",
+  "titre": "Japanese egg sandwich in a sandwich case",
+  "source": "wikimedia"
+ },
+ "toast_avocat_oeuf": {
+  "auteur": "Andy Li",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:NOT_avocado_on_toast_with_fried_egg_-_Black_Mocha_2025-08-12.jpg",
+  "titre": "NOT avocado on toast with fried egg - Black Mocha 2025-08-12",
+  "source": "wikimedia"
+ },
+ "toast_fromage_frais_concombre": {
+  "auteur": "Flygklubben",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sandwich_with_cucumber_and_cheese.jpg",
+  "titre": "Sandwich with cucumber and cheese",
+  "source": "wikimedia"
+ },
+ "type_bowl": {
+  "auteur": "PizzaMan",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BuddhaBowlLot.jpg",
+  "titre": "BuddhaBowlLot",
+  "source": "wikimedia"
+ },
+ "type_chili": {
+  "auteur": "René Hourdry",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Chili_con_carne_50_A.jpg",
+  "titre": "Chili con carne 50 A",
+  "source": "wikimedia"
+ },
+ "type_curry": {
+  "auteur": "Gaurav Dhwaj Khadka",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Curry_4.jpg",
+  "titre": "Chicken Curry 4",
+  "source": "wikimedia"
+ },
+ "type_four": {
+  "auteur": "Mack Male from Edmonton, AB, Canada",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Roasted_Vegetables_(2897937502).jpg",
+  "titre": "Roasted Vegetables (2897937502)",
+  "source": "wikimedia"
+ },
+ "type_gnocchi": {
+  "auteur": "Andy Li",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Gnocchi_Carbonara_-_Moontone.jpg",
+  "titre": "Gnocchi Carbonara - Moontone",
+  "source": "wikimedia"
+ },
+ "type_gratin": {
+  "auteur": "hirotomo t from japan",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cream_gratin.jpg",
+  "titre": "Cream gratin",
+  "source": "wikimedia"
+ },
+ "type_mijote": {
+  "auteur": "FiveRings (talk)",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lamb-stew.jpg",
+  "titre": "Lamb-stew",
+  "source": "wikimedia"
+ },
+ "type_omelette": {
+  "auteur": "UeArtemis",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Priazhenia_(Ukrainian_omelette).jpg",
+  "titre": "Priazhenia (Ukrainian omelette)",
+  "source": "wikimedia"
+ },
+ "type_risotto": {
+  "auteur": "Burkhard Mücke",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Risotto_Weihnachten_2020_13.jpg",
+  "titre": "Risotto Weihnachten 2020 13",
+  "source": "wikimedia"
+ },
+ "type_salade": {
+  "auteur": "Lauren Stephan",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mixed_salad_with_peas,_tomato,_spinach_and_corn.jpg",
+  "titre": "Mixed salad with peas, tomato, spinach and corn",
+  "source": "wikimedia"
+ },
+ "type_soupe": {
+  "auteur": "Gannu03",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegetable_soup_9.jpg",
+  "titre": "Vegetable soup 9",
+  "source": "wikimedia"
+ },
+ "type_veloute": {
+  "auteur": "Robert Judge",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cream_of_potato_soup_(1).jpg",
+  "titre": "Cream of potato soup (1)",
+  "source": "wikimedia"
+ },
+ "type_wok": {
+  "auteur": "Shoodho",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stir_Fry_in_a_restuarant.jpg",
+  "titre": "Stir Fry in a restuarant",
+  "source": "wikimedia"
+ },
+ "une_banane": {
+  "auteur": "Krzysztof Golik",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
+  "titre": "Bananas on black background 02",
+  "source": "wikimedia"
+ },
+ "yaourt_grec_miel_fruits": {
+  "auteur": "ProjectManhattan",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Greek_yoghurt_with_honey.jpg",
+  "titre": "Greek yoghurt with honey",
+  "source": "wikimedia"
+ },
+ "type_poelee": {
+  "auteur": "CharmaineZoe's Marvelous Melange",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/53499099@N00/52411654301",
+  "titre": "Butterflied Chicken in a mushroom cream sauce with new potatoes and broccoli",
+  "source": "flickr"
+ },
+ "type_pates": {
+  "auteur": "Freestocks.org",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://stocksnap.io/photo/pasta-salad-0SKW4T9BAC",
+  "titre": "Pasta Salad",
+  "source": "stocksnap"
+ },
+ "type_wraps": {
+  "auteur": "midnightbreakfastcafe",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/193353181@N06/53380355280",
+  "titre": "Smoked Chicken Wrap 熏雞捲 from 德ㄧ麵包 Bakery in New Taipei City",
+  "source": "flickr"
  }
 }
