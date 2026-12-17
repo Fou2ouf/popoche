@@ -2,5 +2,6 @@
 <resources>
     <string name="app_name">Popote</string>
     <string name="asset_statements">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://fou2ouf.github.io\"}}]</string>
+    <string name="share_target" translatable="false">{\"action\":\"https://fou2ouf.github.io/popote/partage\",\"method\":\"POST\",\"enctype\":\"multipart/form-data\",\"params\":{\"title\":\"titre\",\"text\":\"texte\",\"url\":\"lien\",\"files\":[{\"name\":\"fichier\",\"accept\":[\"application/pdf\",\"image/*\"]}]}}</string>
     <color name="fond">#FFFFF6EC</color>
 </resources>

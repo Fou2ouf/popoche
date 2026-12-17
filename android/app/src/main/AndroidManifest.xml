@@ -29,6 +29,16 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- « Partager › Popote » : un ticket numérique (PDF ou image) depuis l'appli d'un magasin ou un e-mail -->
+            <meta-data android:name="android.support.customtabs.trusted.METADATA_SHARE_TARGET"
+                android:resource="@string/share_target" />
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
             <!-- les liens de Popote (QR code de famille) s'ouvrent dans l'appli -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />

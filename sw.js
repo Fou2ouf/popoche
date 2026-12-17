@@ -3,7 +3,18 @@
 // Le serveur n'envoie qu'un « réveil » vide : le texte des rappels est gardé ici, sur l'appareil.
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
-self.addEventListener('fetch', function () { /* réseau normal */ });
+// « Partager › Popote » depuis l'appli d'un magasin : le ticket (PDF ou image) est gardé un instant ici, puis lu par Popote
+self.addEventListener('fetch', function (e) {
+  var u = new URL(e.request.url);
+  if (e.request.method !== 'POST' || !/\/partage$/.test(u.pathname)) return;   // le reste : réseau normal
+  e.respondWith(e.request.formData().then(function (f) {
+    var fichier = f.get('fichier');
+    var texte = [f.get('titre'), f.get('texte'), f.get('lien')].filter(function (x) { return x && typeof x === 'string'; }).join('\n');
+    return ecrire('partage', { quand: Date.now(), fichier: fichier && typeof fichier !== 'string' ? fichier : null, nom: (fichier && fichier.name) || '', texte: texte });
+  }).catch(function () {}).then(function () {
+    return Response.redirect(new URL('./?partage=1', self.registration.scope).href, 303);
+  }));
+});
 
 function base() {
   return new Promise(function (ok, ko) {

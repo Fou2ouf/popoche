@@ -83,7 +83,8 @@
     var OUVRIR = params.get('ouvrir');
     // QR code de famille : « #famille=… » (après le #, le lien n'est jamais envoyé au serveur du site)
     var FAMILLE = (location.hash.match(/famille=([el]\.[A-Za-z0-9_.-]+)/) || [])[1] || null;
-    if (OUVRIR || FAMILLE) history.replaceState(null, '', location.pathname);
+    var PARTAGE = params.get('partage') === '1';
+    if (OUVRIR || FAMILLE || PARTAGE) history.replaceState(null, '', location.pathname);
     var autonome = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || document.referrer.indexOf('android-app://') === 0;
     if (FAMILLE && /Android/i.test(navigator.userAgent) && !autonome) setTimeout(bandeauAppli, 1500);
     function bandeauAppli() {
@@ -187,6 +188,14 @@
         repondre({ type: 'popote-cadre', version: 2, notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE });
         OUVRIR = null;
         FAMILLE = null;
+        // un ticket partagé depuis l'appli d'un magasin : on le donne à Popote, puis on l'efface d'ici
+        if (PARTAGE) {
+          PARTAGE = false;
+          lire('partage').then(function (p) {
+            if (p && p.quand > Date.now() - 10 * 60000) repondre({ type: 'popote-partage', fichier: p.fichier, nom: p.nom, texte: p.texte });
+            return ecrire('partage', null);
+          }).catch(function () {});
+        }
       } else if (m.type === 'popote-rappels') rappels(m);
       else if (m.type === 'popote-test') test(m);
     });
