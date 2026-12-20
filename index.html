@@ -226,6 +226,67 @@
         } else suite(Notification.permission);
       });
     }
+    // appareil photo en rafale : l'appli (dans le cadre de Google) n'a pas le droit d'ouvrir la caméra, cette page oui.
+    // Les photos restent dans le téléphone : elles passent seulement de cette page à l'appli.
+    function camera(m) {
+      var max = Math.max(1, Math.min(12, m.max || 6)), photos = [], flux = null, piste = null, capture = null, lampe = false;
+      var d = document.createElement('div');
+      d.setAttribute('style', 'position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:flex;flex-direction:column;font:600 15px system-ui,sans-serif');
+      d.innerHTML = '<div style="display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px"><button data-c="annuler" style="border:0;background:rgba(255,255,255,.15);color:#fff;font:700 15px system-ui;padding:9px 14px;border-radius:12px">✕ Annuler</button>' +
+        '<span style="flex:1;text-align:center" data-c="titre"></span><button data-c="lampe" style="border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;padding:7px 12px;border-radius:12px;visibility:hidden" aria-label="Lampe">🔦</button></div>' +
+        '<div style="flex:1;position:relative;overflow:hidden"><video playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><div data-c="eclair" style="position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .15s"></div>' +
+        '<p data-c="msg" style="position:absolute;left:16px;right:16px;top:40%;text-align:center;margin:0"></p></div>' +
+        '<div data-c="miniatures" style="display:flex;gap:6px;overflow-x:auto;padding:8px 14px;min-height:64px"></div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px calc(18px + env(safe-area-inset-bottom))"><span style="width:96px" data-c="compte"></span>' +
+        '<button data-c="declencher" aria-label="Prendre la photo" style="width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25)"></button>' +
+        '<button data-c="fini" style="width:96px;border:0;background:#1E8A5F;color:#fff;font:800 15px system-ui;padding:12px 6px;border-radius:14px">Terminé</button></div>';
+      document.body.appendChild(d);
+      var q = function (c) { return d.querySelector('[data-c="' + c + '"]'); }, video = d.querySelector('video');
+      q('titre').textContent = m.titre || 'Photos';
+      function maj() {
+        q('compte').textContent = photos.length ? photos.length + ' photo' + (photos.length > 1 ? 's' : '') : '';
+        q('fini').textContent = photos.length ? 'Terminé (' + photos.length + ')' : 'Terminé';
+        q('fini').style.opacity = photos.length ? 1 : 0.5;
+      }
+      function fermer(envoyer, erreur) {
+        if (flux) flux.getTracks().forEach(function (t) { t.stop(); });
+        d.remove();
+        repondre({ type: 'popote-photos', id: m.id, fichiers: envoyer ? photos : [], erreur: erreur || null });
+      }
+      q('annuler').onclick = function () { fermer(false); };
+      q('fini').onclick = function () { if (photos.length) fermer(true); };
+      q('lampe').onclick = function () { lampe = !lampe; piste.applyConstraints({ advanced: [{ torch: lampe }] }).catch(function () {}); q('lampe').style.background = lampe ? '#F4B400' : 'rgba(255,255,255,.15)'; };
+      q('declencher').onclick = function () {
+        if (!flux || photos.length >= max) return;
+        q('eclair').style.opacity = 0.7; setTimeout(function () { q('eclair').style.opacity = 0; }, 120);
+        var garder = function (b) {
+          if (!b) return;
+          photos.push(b);
+          var u = URL.createObjectURL(b), im = document.createElement('img');
+          im.src = u; im.setAttribute('style', 'height:56px;width:56px;object-fit:cover;border-radius:8px;flex:none');
+          q('miniatures').appendChild(im); q('miniatures').scrollLeft = 1e6;
+          maj();
+          if (photos.length >= max) { q('msg').textContent = max + ' photos au plus : touche Terminé.'; }
+        };
+        var image = function () {
+          var c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
+          c.getContext('2d').drawImage(video, 0, 0); c.toBlob(garder, 'image/jpeg', 0.92);
+        };
+        // la vraie photo (pleine définition) quand le téléphone le permet, sinon l'image de la vidéo
+        if (capture) capture.takePhoto().then(garder, image); else image();
+      };
+      maj();
+      navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } }).then(function (f) {
+        flux = f; piste = f.getVideoTracks()[0]; video.srcObject = f;
+        try { if (window.ImageCapture) capture = new ImageCapture(piste); } catch (e) { capture = null; }
+        try { if ((piste.getCapabilities() || {}).torch) q('lampe').style.visibility = 'visible'; } catch (e) {}
+      }).catch(function () {
+        // caméra refusée : l'appli reprend la main, avec l'appareil photo du téléphone, une photo après l'autre
+        q('msg').textContent = 'Je n\'ai pas accès à l\'appareil photo ici : je passe à l\'appareil photo du téléphone.';
+        q('declencher').style.opacity = 0.3;
+        setTimeout(function () { fermer(false, 'camera'); }, 1800);
+      });
+    }
     function test(m) {
       if (!possible() || Notification.permission !== 'granted') return;
       navigator.serviceWorker.ready.then(function (reg) {
@@ -240,7 +301,7 @@
       if (m.type === 'popote-bonjour') {
         window.POPOTE_VU = true;
         APP = { w: ev.source, o: ev.origin };
-        repondre({ type: 'popote-cadre', version: 2, notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE, ios: IOS, autonome: autonome });
+        repondre({ type: 'popote-cadre', version: 3, camera: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE, ios: IOS, autonome: autonome });
         OUVRIR = null;
         FAMILLE = null;
         // un ticket partagé depuis l'appli d'un magasin : on le donne à Popote, puis on l'efface d'ici
@@ -254,6 +315,7 @@
       } else if (m.type === 'popote-rappels') rappels(m);
       else if (m.type === 'popote-horsligne') ecrire('copie', m.copie).catch(function () {});
       else if (m.type === 'popote-test') test(m);
+      else if (m.type === 'popote-camera') camera(m);
     });
     // un rappel touché alors que Popote est déjà ouverte
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
