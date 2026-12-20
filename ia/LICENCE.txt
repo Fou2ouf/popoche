@@ -2,3 +2,8 @@ Modèles PP-OCRv6_tiny_det et PP-OCRv6_tiny_rec de PaddleOCR (PaddlePaddle Autho
 Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
 Source : https://github.com/PaddlePaddle/PaddleOCR
 Fichiers renommés, poids non modifiés ; lettres.json est extrait de inference.yml.
+
+voir.onnx : modèle TinyCLIP-ViT-8M-16-Text-3M-YFCC15M (Microsoft, wkcn), version ONNX quantifiée
+d'onnx-community. Licence MIT : https://github.com/microsoft/Cream/blob/main/TinyCLIP/LICENSE
+Source : https://huggingface.co/onnx-community/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M-ONNX (fichier model_quantized.onnx, renommé, non modifié).
+voir.json : descriptions des aliments calculées avec ce même modèle.
