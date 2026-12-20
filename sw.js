@@ -1,11 +1,19 @@
 // Service de Popote : rend l'appli installable et montre les rappels à l'heure, même appli fermée.
-// Les pages et les photos viennent toujours d'internet (rien de personnel n'est mis en cache ici).
+// Les pages viennent d'internet ; une copie de la page d'ouverture sert quand il n'y a pas de réseau.
 // Le serveur n'envoie qu'un « réveil » vide : le texte des rappels est gardé ici, sur l'appareil.
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 // « Partager › Popote » depuis l'appli d'un magasin : le ticket (PDF ou image) est gardé un instant ici, puis lu par Popote
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
+  // sans réseau : la page de Popote s'ouvre quand même (elle montre la copie de la semaine gardée sur l'appareil)
+  if (e.request.method === 'GET' && e.request.mode === 'navigate' && u.origin === self.location.origin) {
+    e.respondWith(fetch(e.request).then(function (r) {
+      if (r.ok) { var c = r.clone(); e.waitUntil(caches.open('popote-page-1').then(function (k) { return k.put('./', c); })); }
+      return r;
+    }).catch(function () { return caches.open('popote-page-1').then(function (k) { return k.match('./'); }).then(function (r) { return r || Response.error(); }); }));
+    return;
+  }
   if (e.request.method !== 'POST' || !/\/partage$/.test(u.pathname)) return;   // le reste : réseau normal
   e.respondWith(e.request.formData().then(function (f) {
     var fichiers = f.getAll('fichier').filter(function (x) { return x && typeof x !== 'string' && x.size > 0; }).slice(0, 6);

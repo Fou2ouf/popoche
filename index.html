@@ -69,9 +69,9 @@
       b.onclick = function () { window.POPOTE_DIRECT(); };
       document.body.appendChild(b);
     };
-    setTimeout(function () { if (!window.POPOTE_VU) window.POPOTE_BOUTON(); }, 15000);
+    setTimeout(function () { if (!window.POPOTE_VU && navigator.onLine) window.POPOTE_BOUTON(); }, 15000);
     // toujours rien après 40 s : l'appli ne peut pas s'ouvrir ici, on l'ouvre directement
-    setTimeout(function () { if (!window.POPOTE_VU) window.POPOTE_DIRECT(); }, 40000);
+    setTimeout(function () { if (!window.POPOTE_VU && navigator.onLine) window.POPOTE_DIRECT(); }, 40000);
   })();
 
   // -------------------------------------------------------------------------
@@ -129,6 +129,42 @@
     function ecrire(k, v) { return base().then(function (db) { return new Promise(function (ok) { var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; }); }); }
     function noterOuverture() { ecrire('ouvertLe', Date.now()).catch(function () {}); }
     noterOuverture();
+    // ---- pas de réseau : la dernière copie de la semaine (repas, recettes, courses), en lecture seule ----
+    function el(t, texte, style) { var n = document.createElement(t); if (texte) n.textContent = texte; if (style) n.setAttribute('style', style); return n; }
+    function montrerCopie() {
+      if (document.getElementById('hors-ligne') || window.POPOTE_VU) return;
+      lire('copie').then(function (c) {
+        if (window.POPOTE_VU || document.getElementById('hors-ligne')) return;
+        var d = el('div', '', 'position:fixed;inset:0;z-index:8;overflow:auto;background:#F5F3EE;color:#1D2621;font:500 16px/1.5 system-ui,sans-serif;padding:calc(20px + env(safe-area-inset-top)) 18px 60px');
+        d.id = 'hors-ligne';
+        d.appendChild(el('h1', '📴 Popote hors ligne', 'font-size:24px;margin:0 0 4px'));
+        d.appendChild(el('p', c ? 'Pas de réseau. Voici ta semaine, comme elle était le ' + new Date(c.le).toLocaleDateString('fr-BE') + '. Tu pourras la modifier dès que le réseau revient.' : 'Pas de réseau, et pas encore de copie de ta semaine sur cet appareil. Ouvre Popote une fois avec internet.', 'margin:0 0 14px;color:#5b6660'));
+        var b = el('button', 'Réessayer', 'border:0;border-radius:14px;background:#1E8A5F;color:#fff;font:700 16px system-ui,sans-serif;padding:12px 18px;margin-bottom:18px');
+        b.onclick = function () { location.reload(); };
+        d.appendChild(b);
+        if (c) {
+          d.appendChild(el('h2', '🍽️ ' + (c.semaine || 'Ma semaine'), 'font-size:19px;margin:8px 0'));
+          (c.repas || []).forEach(function (r) {
+            var t = el('details', '', 'background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 8px');
+            t.appendChild(el('summary', r.jour + ' · ' + r.moment + ' : ' + r.nom, 'font-weight:700;cursor:pointer'));
+            var u = el('ul', '', 'padding-left:20px'); (r.ing || []).forEach(function (x) { u.appendChild(el('li', x)); });
+            var o = el('ol', '', 'padding-left:20px'); (r.et || []).forEach(function (x) { o.appendChild(el('li', x, 'margin-bottom:6px')); });
+            if ((r.ing || []).length) { t.appendChild(u); t.appendChild(o); } else t.appendChild(el('p', 'Rien à cuisiner.'));
+            d.appendChild(t);
+          });
+          d.appendChild(el('h2', '🛒 Mes courses', 'font-size:19px;margin:20px 0 8px'));
+          (c.courses || []).forEach(function (x) {
+            var l = el('label', '', 'display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;margin:0 0 6px');
+            var i = document.createElement('input'); i.type = 'checkbox'; i.checked = !!x.pris; i.setAttribute('style', 'width:20px;height:20px');
+            l.appendChild(i); l.appendChild(el('span', x.nom + (x.achat ? ' · ' + x.achat : ''))); d.appendChild(l);
+          });
+        }
+        document.body.appendChild(d);
+      }).catch(function () {});
+    }
+    if (!navigator.onLine) montrerCopie();
+    window.addEventListener('online', function () { if (document.getElementById('hors-ligne')) location.reload(); });
+    setTimeout(function () { if (!window.POPOTE_VU && !navigator.onLine) montrerCopie(); }, 4000);
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') { noterOuverture(); repondre({ type: 'popote-visible' }); }
     });
@@ -216,6 +252,7 @@
           }).catch(function () {});
         }
       } else if (m.type === 'popote-rappels') rappels(m);
+      else if (m.type === 'popote-horsligne') ecrire('copie', m.copie).catch(function () {});
       else if (m.type === 'popote-test') test(m);
     });
     // un rappel touché alors que Popote est déjà ouverte
