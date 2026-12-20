@@ -1,0 +1,4 @@
+Modèles PP-OCRv6_tiny_det et PP-OCRv6_tiny_rec de PaddleOCR (PaddlePaddle Authors).
+Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+Source : https://github.com/PaddlePaddle/PaddleOCR
+Fichiers renommés, poids non modifiés ; lettres.json est extrait de inference.yml.
