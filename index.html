@@ -322,6 +322,8 @@
       else if (m.type === 'popoche-horsligne') ecrire('copie', m.copie).catch(function () {});
       else if (m.type === 'popoche-test') test(m);
       else if (m.type === 'popoche-camera') camera(m);
+      // Popoche a changé de langue : on recharge tout
+      else if (m.type === 'popoche-recharger') location.reload();
     });
     // un rappel touché alors que Popoche est déjà ouverte
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
