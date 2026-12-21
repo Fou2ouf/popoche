@@ -1,7 +1,7 @@
 {
-  "name": "Popote : menus, courses et budget",
-  "short_name": "Popote",
-  "description": "Tes repas de la semaine, ta liste de courses chiffrée et tes réserves, aux prix de tes magasins belges.",
+  "name": "Popoche : menus, courses et budget",
+  "short_name": "Popoche",
+  "description": "Les repas de la semaine dans ta poche : menus, liste de courses chiffrée et réserves, aux prix de tes magasins belges.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

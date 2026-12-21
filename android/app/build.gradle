@@ -1,13 +1,13 @@
 plugins { id 'com.android.application' }
 android {
-    namespace "be.popote.app"
+    namespace "be.popoche.app"
     compileSdk 35
     defaultConfig {
-        applicationId "be.popote.app"
+        applicationId "be.popoche.app"
         minSdk 21
         targetSdk 35
-        versionCode 5
-        versionName "1.4"
+        versionCode 6
+        versionName "1.5"
     }
     // la clé de signature n'est jamais dans le dépôt : GitHub la reconstitue à partir de ses « secrets »
     signingConfigs {

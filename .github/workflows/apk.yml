@@ -1,5 +1,5 @@
-# Construit l'APK Android de Popote (TWA), le signe avec la clé gardée dans les secrets du dépôt,
-# puis le publie sur la page « Releases » : https://github.com/Fou2ouf/popote/releases/latest
+# Construit l'APK Android de Popoche (TWA), le signe avec la clé gardée dans les secrets du dépôt,
+# puis le publie sur la page « Releases » : https://github.com/Fou2ouf/popoche/releases/latest
 name: APK Android
 on:
   workflow_dispatch:
@@ -47,11 +47,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk Popote.apk
+          cp android/app/build/outputs/apk/release/app-release.apk Popoche.apk
           gh release delete apk --yes --cleanup-tag || true
-          gh release create apk Popote.apk --title "Popote pour Android" --notes "Dernière version de l'appli. Télécharge Popote.apk sur ton téléphone et ouvre-le pour l'installer."
+          gh release create apk Popoche.apk --title "Popoche pour Android" --notes "Dernière version de l'appli. Télécharge Popoche.apk sur ton téléphone et ouvre-le pour l'installer."
       - uses: actions/upload-artifact@v4
         if: steps.cle.outputs.ok == 'true'
         with:
-          name: Popote-apk
-          path: Popote.apk
+          name: Popoche-apk
+          path: Popoche.apk

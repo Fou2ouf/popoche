@@ -1,17 +1,17 @@
-// Service de Popote : rend l'appli installable et montre les rappels à l'heure, même appli fermée.
+// Service de Popoche : rend l'appli installable et montre les rappels à l'heure, même appli fermée.
 // Les pages viennent d'internet ; une copie de la page d'ouverture sert quand il n'y a pas de réseau.
 // Le serveur n'envoie qu'un « réveil » vide : le texte des rappels est gardé ici, sur l'appareil.
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
-// « Partager › Popote » depuis l'appli d'un magasin : le ticket (PDF ou image) est gardé un instant ici, puis lu par Popote
+// « Partager › Popoche » depuis l'appli d'un magasin : le ticket (PDF ou image) est gardé un instant ici, puis lu par Popoche
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
-  // sans réseau : la page de Popote s'ouvre quand même (elle montre la copie de la semaine gardée sur l'appareil)
+  // sans réseau : la page de Popoche s'ouvre quand même (elle montre la copie de la semaine gardée sur l'appareil)
   if (e.request.method === 'GET' && e.request.mode === 'navigate' && u.origin === self.location.origin) {
     e.respondWith(fetch(e.request).then(function (r) {
-      if (r.ok) { var c = r.clone(); e.waitUntil(caches.open('popote-page-1').then(function (k) { return k.put('./', c); })); }
+      if (r.ok) { var c = r.clone(); e.waitUntil(caches.open('popoche-page-1').then(function (k) { return k.put('./', c); })); }
       return r;
-    }).catch(function () { return caches.open('popote-page-1').then(function (k) { return k.match('./'); }).then(function (r) { return r || Response.error(); }); }));
+    }).catch(function () { return caches.open('popoche-page-1').then(function (k) { return k.match('./'); }).then(function (r) { return r || Response.error(); }); }));
     return;
   }
   if (e.request.method !== 'POST' || !/\/partage$/.test(u.pathname)) return;   // le reste : réseau normal
@@ -26,7 +26,7 @@ self.addEventListener('fetch', function (e) {
 
 function base() {
   return new Promise(function (ok, ko) {
-    var r = indexedDB.open('popote-rappels', 1);
+    var r = indexedDB.open('popoche-rappels', 1);
     r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
     r.onsuccess = function () { ok(r.result); };
     r.onerror = function () { ko(r.error); };
@@ -49,7 +49,7 @@ function montrerRappels() {
       // le navigateur exige d'afficher quelque chose : une note discrète, une seule fois
       return self.registration.getNotifications().then(function (n) {
         if (n.length) return null;
-        return self.registration.showNotification('Popote', { body: 'Ton menu du jour t’attend 🍲', tag: 'popote', silent: true, icon: 'icone-192.png' });
+        return self.registration.showNotification('Popoche', { body: 'Ton menu du jour t’attend 🍲', tag: 'popoche', silent: true, icon: 'icone-192.png' });
       });
     }
     dus.forEach(function (x) { montres[x.id] = maintenant; });
@@ -62,15 +62,15 @@ function montrerRappels() {
 }
 self.addEventListener('push', function (e) { e.waitUntil(montrerRappels()); });
 
-// toucher un rappel ouvre Popote sur la bonne recette
+// toucher un rappel ouvre Popoche sur la bonne recette
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var ouvrir = (e.notification.data && e.notification.data.ouvrir) || '';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (liste) {
     for (var i = 0; i < liste.length; i++) {
       var c = liste[i];
-      if (c.url.indexOf('/popote/') >= 0 && 'focus' in c) {
-        c.postMessage({ type: 'popote-ouvrir', ouvrir: ouvrir });
+      if (c.url.indexOf('/popoche/') >= 0 && 'focus' in c) {
+        c.postMessage({ type: 'popoche-ouvrir', ouvrir: ouvrir });
         return c.focus();
       }
     }

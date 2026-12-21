@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Popote</string>
+    <string name="app_name">Popoche</string>
     <string name="asset_statements">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://fou2ouf.github.io\"}}]</string>
-    <string name="share_target" translatable="false">{\"action\":\"https://fou2ouf.github.io/popote/partage\",\"method\":\"POST\",\"enctype\":\"multipart/form-data\",\"params\":{\"title\":\"titre\",\"text\":\"texte\",\"url\":\"lien\",\"files\":[{\"name\":\"fichier\",\"accept\":[\"application/pdf\",\"image/*\",\"application/octet-stream\"]}]}}</string>
+    <string name="share_target" translatable="false">{\"action\":\"https://fou2ouf.github.io/popoche/partage\",\"method\":\"POST\",\"enctype\":\"multipart/form-data\",\"params\":{\"title\":\"titre\",\"text\":\"texte\",\"url\":\"lien\",\"files\":[{\"name\":\"fichier\",\"accept\":[\"application/pdf\",\"image/*\",\"application/octet-stream\"]}]}}</string>
     <color name="fond">#FFFFF6EC</color>
 </resources>
