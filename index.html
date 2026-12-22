@@ -135,6 +135,16 @@
     function ecrire(k, v) { return base().then(function (db) { return new Promise(function (ok) { var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; }); }); }
     function noterOuverture() { ecrire('ouvertLe', Date.now()).catch(function () {}); }
     noterOuverture();
+    // médicaments notés « pris » : ceux de la notification vont dans Popoche, ceux de Popoche arrivent ici
+    function donnerPris() { lire('pris').then(function (p) { if (p) repondre({ type: 'popoche-pris', pris: p }); }).catch(function () {}); }
+    function garderPris(p) {
+      lire('pris').then(function (a) {
+        var o = Object.assign({}, a || {}), limite = Date.now() - 3 * 86400000;
+        Object.keys(p || {}).forEach(function (k) { if (p[k]) o[k] = p[k]; else delete o[k]; });
+        Object.keys(o).forEach(function (k) { if (o[k] < limite) delete o[k]; });
+        return ecrire('pris', o);
+      }).catch(function () {});
+    }
     // ---- pas de réseau : la dernière copie de la semaine (repas, recettes, courses), en lecture seule ----
     function el(t, texte, style) { var n = document.createElement(t); if (texte) n.textContent = texte; if (style) n.setAttribute('style', style); return n; }
     function montrerCopie() {
@@ -172,7 +182,7 @@
     window.addEventListener('online', function () { if (document.getElementById('hors-ligne')) location.reload(); });
     setTimeout(function () { if (!window.POPOCHE_VU && !navigator.onLine) montrerCopie(); }, 4000);
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') { noterOuverture(); repondre({ type: 'popoche-visible' }); }
+      if (document.visibilityState === 'visible') { noterOuverture(); repondre({ type: 'popoche-visible' }); donnerPris(); }
     });
     // garde un moment les rappels qui viennent de sonner (le réveil du serveur peut arriver une minute après)
     function fusion(ancienne, nouvelle) {
@@ -180,9 +190,9 @@
       var ids = {};
       (nouvelle || []).forEach(function (x) { ids[x.id] = true; });
       var gardes = (ancienne || []).filter(function (x) {
-        return !ids[x.id] && x.quand >= maintenant - 30 * 60000 && (x.quand <= maintenant + 2 * 60000 || String(x.id).indexOf('test|') === 0);
+        return !ids[x.id] && x.quand >= maintenant - (x.medic ? 240 : 30) * 60000 && (x.quand <= maintenant + 2 * 60000 || String(x.id).indexOf('test|') === 0);
       });
-      return gardes.concat(nouvelle || []).slice(0, 120);
+      return gardes.concat(nouvelle || []).slice(0, 400);
     }
     function octets(b64) {
       var s = atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4));
@@ -310,6 +320,7 @@
         repondre({ type: 'popoche-cadre', version: 3, camera: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE, ios: IOS, autonome: autonome });
         OUVRIR = null;
         FAMILLE = null;
+        donnerPris();
         // un ticket partagé depuis l'appli d'un magasin : on le donne à Popoche, puis on l'efface d'ici
         if (PARTAGE) {
           PARTAGE = false;
@@ -319,6 +330,7 @@
           }).catch(function () {});
         }
       } else if (m.type === 'popoche-rappels') rappels(m);
+      else if (m.type === 'popoche-pris') garderPris(m.pris);
       else if (m.type === 'popoche-horsligne') ecrire('copie', m.copie).catch(function () {});
       else if (m.type === 'popoche-test') test(m);
       else if (m.type === 'popoche-camera') camera(m);
@@ -327,6 +339,7 @@
     });
     // un rappel touché alors que Popoche est déjà ouverte
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
+      if (ev.data && ev.data.type === 'popoche-pris') repondre({ type: 'popoche-pris', pris: ev.data.pris });
       if (ev.data && ev.data.type === 'popoche-ouvrir') repondre({ type: 'popoche-ouvrir', ouvrir: ev.data.ouvrir });
     });
   })();

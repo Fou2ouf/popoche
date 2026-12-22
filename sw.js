@@ -36,26 +36,33 @@ function lire(k) { return base().then(function (db) { return new Promise(functio
 function ecrire(k, v) { return base().then(function (db) { return new Promise(function (ok) { var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; }); }); }
 
 function montrerRappels() {
-  return Promise.all([lire('rappels'), lire('ouvertLe'), lire('montres')]).then(function (r) {
-    var liste = r[0] || [], ouvert = r[1] || 0, montres = r[2] || {};
+  return Promise.all([lire('rappels'), lire('ouvertLe'), lire('montres'), lire('pris')]).then(function (r) {
+    var liste = r[0] || [], ouvert = r[1] || 0, montres = r[2] || {}, pris = r[3] || {}, dejaPris = false;
     var maintenant = Date.now();
     var dus = liste.filter(function (x) {
-      if (montres[x.id] || x.quand > maintenant + 90000 || x.quand < maintenant - 30 * 60000) return false;
+      // un médicament se rappelle encore jusqu'à 4 h après (téléphone éteint), le reste 30 minutes
+      if (montres[x.id] || x.quand > maintenant + 90000 || x.quand < maintenant - (x.medic ? 240 : 30) * 60000) return false;
+      if (x.medic && pris[x.medic]) { dejaPris = true; montres[x.id] = maintenant; return false; }   // déjà noté « pris »
       // « c'est l'heure de commencer » : seulement si l'appli n'a pas été ouverte depuis le rappel de 15 min avant
       return !(x.lie && ouvert > x.lie);
     });
     Object.keys(montres).forEach(function (k) { if (montres[k] < maintenant - 3 * 86400000) delete montres[k]; });
+    // le rappel et sa relance en retard ensemble (téléphone rallumé) : un seul suffit
+    var vusMedic = {};
+    dus = dus.filter(function (x) { if (!x.medic) return true; if (vusMedic[x.medic]) { montres[x.id] = maintenant; return false; } vusMedic[x.medic] = true; return true; });
     if (!dus.length) {
       // le navigateur exige d'afficher quelque chose : une note discrète, une seule fois
       return self.registration.getNotifications().then(function (n) {
         if (n.length) return null;
-        return self.registration.showNotification('Popoche', { body: 'Ton menu du jour t’attend 🍲', tag: 'popoche', silent: true, icon: 'icone-192.png' });
+        return self.registration.showNotification('Popoche', { body: dejaPris ? '💊 ✅' : 'Ton menu du jour t’attend 🍲', tag: 'popoche', silent: true, icon: 'icone-192.png' });
       });
     }
     dus.forEach(function (x) { montres[x.id] = maintenant; });
     return ecrire('montres', montres).then(function () {
       return Promise.all(dus.map(function (x) {
-        return self.registration.showNotification(x.titre, { body: x.texte, tag: x.id, renotify: true, icon: 'icone-192.png', data: { ouvrir: x.ouvrir || '' } });
+        var o = { body: (x.medic && x.quand < maintenant - 10 * 60000 && x.prevu ? x.prevu + ' ' : '') + x.texte, tag: x.medic || x.id, renotify: true, icon: 'icone-192.png', data: { ouvrir: x.ouvrir || '', medic: x.medic || '' } };
+        if (x.medic) { o.requireInteraction = true; o.actions = [{ action: 'pris', title: x.bouton || '✅' }]; }
+        return self.registration.showNotification(x.titre, o);
       }));
     });
   });
@@ -65,6 +72,12 @@ self.addEventListener('push', function (e) { e.waitUntil(montrerRappels()); });
 // toucher un rappel ouvre Popoche sur la bonne recette
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
+  var medic = e.notification.data && e.notification.data.medic;
+  // « ✅ Pris » : noté ici, et dans Popoche si elle est ouverte (sinon à la prochaine ouverture)
+  if (e.action === 'pris' && medic) {
+    e.waitUntil(lire('pris').then(function (p) { p = p || {}; p[medic] = Date.now(); return ecrire('pris', p).then(function () { return self.clients.matchAll({ type: 'window', includeUncontrolled: true }); }).then(function (l) { l.forEach(function (c) { c.postMessage({ type: 'popoche-pris', pris: p }); }); }); }));
+    return;
+  }
   var ouvrir = (e.notification.data && e.notification.data.ouvrir) || '';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (liste) {
     for (var i = 0; i < liste.length; i++) {
