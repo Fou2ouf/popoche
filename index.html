@@ -138,6 +138,8 @@
     // médicaments notés « pris » : ceux de la notification vont dans Popoche, ceux de Popoche arrivent ici
     function donnerPris() { lire('pris').then(function (p) { if (p) repondre({ type: 'popoche-pris', pris: p }); }).catch(function () {}); }
     function garderPris(p) {
+      // noté dans Popoche : la notification encore affichée s'en va
+      if (navigator.serviceWorker) navigator.serviceWorker.ready.then(function (reg) { return reg.getNotifications ? reg.getNotifications() : []; }).then(function (n) { n.forEach(function (x) { if (p && p[x.tag]) x.close(); }); }).catch(function () {});
       lire('pris').then(function (a) {
         var o = Object.assign({}, a || {}), limite = Date.now() - 3 * 86400000;
         Object.keys(p || {}).forEach(function (k) { if (p[k]) o[k] = p[k]; else delete o[k]; });
