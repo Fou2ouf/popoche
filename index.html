@@ -305,6 +305,23 @@
         setTimeout(function () { fermer(false, 'camera'); }, 1800);
       });
     }
+    // écran toujours allumé (cuisine pas à pas, courses) : le cadre de Google n'en a pas le droit, cette page oui
+    var ECRAN = false, verrou = null, demandeVerrou = false;
+    function allumer() {
+      if (!ECRAN || verrou || demandeVerrou || document.visibilityState !== 'visible' || !navigator.wakeLock) return;
+      demandeVerrou = true;
+      navigator.wakeLock.request('screen').then(function (v) {
+        demandeVerrou = false;
+        if (!ECRAN) { v.release().catch(function () {}); return; }
+        verrou = v;
+        v.addEventListener('release', function () { if (verrou === v) verrou = null; setTimeout(allumer, 500); });
+      }).catch(function () { demandeVerrou = false; });
+    }
+    function ecran(oui) {
+      ECRAN = !!oui;
+      if (ECRAN) allumer(); else if (verrou) { var v = verrou; verrou = null; v.release().catch(function () {}); }
+    }
+    document.addEventListener('visibilitychange', allumer);
     function test(m) {
       if (!possible() || Notification.permission !== 'granted') return;
       navigator.serviceWorker.ready.then(function (reg) {
@@ -319,7 +336,8 @@
       if (m.type === 'popoche-bonjour') {
         window.POPOCHE_VU = true;
         APP = { w: ev.source, o: ev.origin };
-        repondre({ type: 'popoche-cadre', version: 3, camera: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE, ios: IOS, autonome: autonome });
+        ecran(false);
+        repondre({ type: 'popoche-cadre', version: 4, camera: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE, ios: IOS, autonome: autonome });
         OUVRIR = null;
         FAMILLE = null;
         donnerPris();
@@ -336,6 +354,7 @@
       else if (m.type === 'popoche-horsligne') ecrire('copie', m.copie).catch(function () {});
       else if (m.type === 'popoche-test') test(m);
       else if (m.type === 'popoche-camera') camera(m);
+      else if (m.type === 'popoche-ecran') ecran(m.oui);
       // Popoche a changé de langue : on recharge tout
       else if (m.type === 'popoche-recharger') location.reload();
     });
