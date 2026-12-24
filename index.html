@@ -322,6 +322,20 @@
       if (ECRAN) allumer(); else if (verrou) { var v = verrou; verrou = null; v.release().catch(function () {}); }
     }
     document.addEventListener('visibilitychange', allumer);
+    // « suivant » à la voix pendant la cuisine : le micro n'est permis qu'ici ; le son reste dans le téléphone
+    var ECOUTE = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebAssembly && window.Worker && window.indexedDB && (window.AudioContext || window.webkitAudioContext)), ecouteVoulue = null, ecouteScript = false;
+    function ecoute(m) {
+      ecouteVoulue = m;
+      var dire = function (x) { x.type = 'popoche-ecoute'; repondre(x); };
+      if (window.POPOCHE_ECOUTE) { window.POPOCHE_ECOUTE.regler(!!m.oui, m.langue, dire); return; }
+      if (!m.oui || ecouteScript) return;
+      ecouteScript = true;
+      var s = document.createElement('script');
+      s.src = 'ecoute/ecoute.js';
+      s.onload = function () { ecouteScript = false; if (ecouteVoulue) ecoute(ecouteVoulue); };
+      s.onerror = function () { ecouteScript = false; s.remove(); dire({ etat: 'erreur' }); };
+      document.head.appendChild(s);
+    }
     function test(m) {
       if (!possible() || Notification.permission !== 'granted') return;
       navigator.serviceWorker.ready.then(function (reg) {
@@ -337,7 +351,8 @@
         window.POPOCHE_VU = true;
         APP = { w: ev.source, o: ev.origin };
         ecran(false);
-        repondre({ type: 'popoche-cadre', version: 4, camera: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE, ios: IOS, autonome: autonome });
+        ecoute({ oui: false });
+        repondre({ type: 'popoche-cadre', version: 5, ecoute: ECOUTE, camera: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), notif: possible(), permission: possible() ? Notification.permission : 'denied', ouvrir: OUVRIR, famille: FAMILLE, ios: IOS, autonome: autonome });
         OUVRIR = null;
         FAMILLE = null;
         donnerPris();
@@ -355,6 +370,7 @@
       else if (m.type === 'popoche-test') test(m);
       else if (m.type === 'popoche-camera') camera(m);
       else if (m.type === 'popoche-ecran') ecran(m.oui);
+      else if (m.type === 'popoche-ecoute') ecoute(m);
       // Popoche a changé de langue : on recharge tout
       else if (m.type === 'popoche-recharger') location.reload();
     });
