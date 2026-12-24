@@ -6,8 +6,8 @@ android {
         applicationId "be.popoche.app"
         minSdk 21
         targetSdk 35
-        versionCode 6
-        versionName "1.5"
+        versionCode 7
+        versionName "1.6"
     }
     // la clé de signature n'est jamais dans le dépôt : GitHub la reconstitue à partir de ses « secrets »
     signingConfigs {
