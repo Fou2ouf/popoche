@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icone-180.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
-  // Secours : si l'appli Google ne s'ouvre pas dans le cadre de cette page (navigateur trop strict), on l'ouvre
-  // directement, avec le lien de famille ou le rappel touché. Pas d'ouverture directe d'office : sur iPhone, les
+  // Secours : si l'appli Google ne s'ouvre pas dans le cadre de cette page (navigateur trop strict), un bouton l'ouvre
+  // directement (jamais tout seul, jamais dans l'appli installée), avec le lien de famille ou le rappel touché. Pas d'ouverture directe d'office : sur iPhone, les
   // données de Popoche sont rangées par site, et la personne ne les retrouverait plus.
   (function () {
     var APPLI = 'https://script.google.com/macros/s/AKfycbxs0bJEQ4PJ9DM1Ss451XkXcDXs9_2xWefnweq4DRVboZHgzhYHGBHR87U_vhzxHXCO/exec';
@@ -66,18 +66,30 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
     // l'appli ne répond pas dans le cadre (navigateur trop strict) : on propose de l'ouvrir directement
     window.POPOCHE_VU = false;
+    // Dans l'appli installée, on n'ouvre JAMAIS l'adresse Google (elle ramène la bande bleue et l'adresse en haut) :
+    // on recharge Popoche. Dans un simple navigateur, on propose l'ouverture directe, seulement si la personne touche.
+    var ANDROID = /Android/i.test(navigator.userAgent);
+    var INSTALLEE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || document.referrer.indexOf('android-app://') === 0;
     window.POPOCHE_BOUTON = function () {
       if (document.getElementById('ouvrir-direct')) return;
+      var recharger = ANDROID || INSTALLEE;
+      var l = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+      var t = recharger
+        ? { nl: 'Popoche laadt traag. Tik hier om opnieuw te proberen', de: 'Popoche lädt langsam. Hier tippen, um es erneut zu versuchen', en: 'Popoche is slow to open. Tap here to try again', fr: 'Popoche met du temps à s\'ouvrir. Touche ici pour réessayer' }
+        : { nl: 'Opent Popoche niet? Tik hier om direct te openen', de: 'Popoche öffnet sich nicht? Hier tippen, um es direkt zu öffnen', en: 'Popoche not opening? Tap here to open it directly', fr: 'Popoche ne s\'ouvre pas ? Touche ici pour l\'ouvrir directement' };
       var b = document.createElement('button');
       b.id = 'ouvrir-direct';
-      b.textContent = 'Popoche ne s\'ouvre pas ? Toucher ici pour l\'ouvrir directement';
+      b.textContent = t[l] || t.fr;
       b.setAttribute('style', 'position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:7;padding:14px;border:0;border-radius:16px;background:#1E8A5F;color:#fff;font:700 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)');
-      b.onclick = function () { window.POPOCHE_DIRECT(); };
+      b.onclick = function () { if (recharger) location.reload(); else window.POPOCHE_DIRECT(); };
       document.body.appendChild(b);
     };
-    setTimeout(function () { if (!window.POPOCHE_VU && navigator.onLine) window.POPOCHE_BOUTON(); }, 15000);
-    // toujours rien après 40 s : l'appli ne peut pas s'ouvrir ici, on l'ouvre directement
-    setTimeout(function () { if (!window.POPOCHE_VU && navigator.onLine) window.POPOCHE_DIRECT(); }, 40000);
+    // on ne compte que le temps où Popoche est à l'écran (pas quand le téléphone est en veille ou sur une autre appli)
+    var vues = 0, attente = setInterval(function () {
+      if (window.POPOCHE_VU) { clearInterval(attente); return; }
+      if (document.visibilityState !== 'visible' || !navigator.onLine) return;
+      if (++vues >= 20) { clearInterval(attente); window.POPOCHE_BOUTON(); }
+    }, 1000);
   })();
 
   // -------------------------------------------------------------------------
@@ -349,6 +361,8 @@
       if (m.type === 'popoche-echec') { if (window.POPOCHE_BOUTON) window.POPOCHE_BOUTON(); return; }
       if (m.type === 'popoche-bonjour') {
         window.POPOCHE_VU = true;
+        var secours = document.getElementById('ouvrir-direct');
+        if (secours) secours.remove();
         APP = { w: ev.source, o: ev.origin };
         ecran(false);
         ecoute({ oui: false });
